@@ -1,37 +1,443 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Ejercicios JavaScript DWEC</title>
+
+    <title>Ejercicios JavaScript DWEC - Nico</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 950px;
+            margin: 30px auto;
+            padding: 20px;
+            background: #f4f6f9;
+            color: #222;
+        }
+
+        h1, h2 {
+            color: #184a85;
+        }
+
+        h2 {
+            margin-top: 30px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #dce5f0;
+        }
+
+        a {
+            color: #165bb1;
+            text-decoration: none;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        li {
+            margin-bottom: 10px;
+        }
+
+        .aviso, .panel {
+            padding: 18px;
+            background: white;
+            border: 1px solid #e0e5ee;
+            border-radius: 8px;
+            margin-top: 15px;
+        }
+
+        .aviso {
+            background: #e8f1fc;
+        }
+
+        .btn {
+            padding: 10px 15px;
+            margin: 5px 5px 5px 0;
+            color: white;
+            background: #165bb1;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .btn:hover {
+            background: #104783;
+        }
+
+        .notice, .status {
+            padding: 12px;
+            margin-top: 12px;
+            background: #f0f4fa;
+            border-radius: 5px;
+        }
+
+        .rental__numbers {
+            display: flex;
+            gap: 25px;
+            flex-wrap: wrap;
+            padding: 12px;
+            background: #e8f1fc;
+            border-radius: 5px;
+        }
+
+        #estado {
+            margin-top: 20px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+        footer {
+            margin-top: 40px;
+            color: #666;
+            font-size: 13px;
+        }
+    </style>
 </head>
+
 <body>
-    <h1>Ejercicios de JavaScript</h1>
-    <p>Selecciona un ejercicio y mira el resultado en la consola (F12).</p>
 
-    <h2>Unidad 2</h2>
-    <p><a href="?ejercicio=2_1">Ejercicio 2.1</a></p>
-    <p><a href="?ejercicio=2_2">Ejercicio 2.2</a></p>
-    <p><a href="?ejercicio=2_3">Ejercicio 2.3</a></p>
-    <p><a href="?ejercicio=2_4">Ejercicio 2.4</a></p>
+    <h1>Ejercicios de JavaScript - DWEC</h1>
 
-    <h2>Unidad 4</h2>
-    <p><a href="?ejercicio=4_1">Ejercicio 4.1</a></p>
-    <p><a href="?ejercicio=4_2">Ejercicio 4.2</a></p>
-    <p><a href="?ejercicio=4_3">Ejercicio 4.3</a></p>
-    <p><a href="?ejercicio=4_4">Ejercicio 4.4</a></p>
-    <p><a href="?ejercicio=4_5">Ejercicio 4.5</a></p>
-    <p><a href="?ejercicio=4_6">Ejercicio 4.6</a></p>
+    <p>2DAW - Desarrollo Web en Entorno Cliente</p>
+    <p>Alumno: Nicolás Andrés Pardo Campos</p>
+
+    <div class="aviso">
+        Selecciona un ejercicio para ejecutarlo.
+        Los ejercicios de las unidades y los retos muestran
+        los resultados en la consola del navegador (F12).
+        Los integradores muestran los resultados en pantalla.
+    </div>
+
+    <!-- UNIDAD 2 -->
+
+    <h2>Unidad 2 - Introducción a JavaScript</h2>
+
+    <ul>
+        <li><a href="?ejercicio=2_1">Ejercicio 2.1</a></li>
+        <li><a href="?ejercicio=2_2">Ejercicio 2.2</a></li>
+        <li><a href="?ejercicio=2_3">Ejercicio 2.3</a></li>
+        <li><a href="?ejercicio=2_4">Ejercicio 2.4</a></li>
+    </ul>
+
+    <!-- UNIDAD 4 -->
+
+    <h2>Unidad 4 - Estructuras de JavaScript</h2>
+
+    <ul>
+        <li><a href="?ejercicio=4_1">Ejercicio 4.1</a></li>
+        <li><a href="?ejercicio=4_2">Ejercicio 4.2</a></li>
+        <li><a href="?ejercicio=4_3">Ejercicio 4.3</a></li>
+        <li><a href="?ejercicio=4_4">Ejercicio 4.4</a></li>
+        <li><a href="?ejercicio=4_5">Ejercicio 4.5</a></li>
+        <li><a href="?ejercicio=4_6">Ejercicio 4.6</a></li>
+    </ul>
+
+    <!-- MIDUDEV -->
+
+    <h2>Retos de JavaScript - Midudev</h2>
+
+    <ul>
+        <li>
+            <a href="?ejercicio=reto_06">
+                Reto 6 - Archivos comprometidos
+            </a>
+        </li>
+
+        <li>
+            <a href="?ejercicio=reto_07">
+                Reto 7 - Conflictos de edición en tiempo real
+            </a>
+        </li>
+
+        <li>
+            <a href="?ejercicio=reto_08">
+                Reto 8 - El códice de Arkanus
+            </a>
+        </li>
+
+        <li>
+            <a href="?ejercicio=reto_09">
+                Reto 9 - Contraseñas segmentadas
+            </a>
+        </li>
+
+        <li>
+            <a href="?ejercicio=reto_10">
+                Reto 10 - Desfile de pájaros cantores
+            </a>
+        </li>
+    </ul>
+
+    <!-- INTEGRADORES -->
+
+    <h2>Ejercicios integradores - Primera evaluación</h2>
+
+    <ul>
+        <li>
+            <a href="?ejercicio=integrador_1">
+                Integrador 1 - Buscador de sesión de cine
+            </a>
+        </li>
+
+        <li>
+            <a href="?ejercicio=integrador_2">
+                Integrador 2 - Alquiler con presupuesto
+            </a>
+        </li>
+
+        <li>
+            <a href="?ejercicio=integrador_3">
+                Integrador 3 - La promoción del mejor dúo
+            </a>
+        </li>
+    </ul>
+
+    <!-- ZONA DE EJERCICIOS INTEGRADORES -->
+
+    <div id="zonaIntegradores" hidden>
+
+        <!-- INTEGRADOR 1 -->
+
+        <section id="buscador" class="panel" hidden>
+
+            <h2>1. Buscador de sesión de cine</h2>
+
+            <p>
+                Introduce parte del título y el género
+                mediante ventanas de diálogo.
+            </p>
+
+            <button class="btn" type="button">
+                Buscar
+            </button>
+
+            <p id="estadoBusqueda" class="status">
+                Todavía no se ha realizado ninguna búsqueda.
+            </p>
+
+            <div id="resultadosBusqueda" class="notice">
+                Aquí aparecerán los resultados.
+            </div>
+
+            <p id="anchoVentanaBusqueda" class="notice">
+                Ancho de la ventana: —
+            </p>
+
+        </section>
+
+        <!-- INTEGRADOR 2 -->
+
+        <section id="alquiler" class="panel" hidden>
+
+            <h2>2. Alquiler con presupuesto</h2>
+
+            <p>
+                Presupuesto disponible: 7,00 €.
+                Introduce el título completo de la película.
+            </p>
+
+            <button class="btn" type="button">
+                Añadir al alquiler
+            </button>
+
+            <button class="btn" type="button">
+                Vaciar alquiler
+            </button>
+
+            <p id="mensajeAlquiler" class="status"></p>
+
+            <div id="listaAlquiler" class="notice">
+                Todavía no has seleccionado ninguna película.
+            </div>
+
+            <div class="rental" style="margin-top: 16px;">
+                <div class="rental__numbers">
+                    <span>
+                        Películas:
+                        <strong id="numeroAlquiler">0</strong>
+                    </span>
+
+                    <span>
+                        Total:
+                        <strong id="totalAlquiler">0,00 €</strong>
+                    </span>
+
+                    <span>
+                        Restante:
+                        <strong id="restanteAlquiler">7,00 €</strong>
+                    </span>
+                </div>
+            </div>
+
+            <p id="anchoVentanaAlquiler" class="notice">
+                Ancho de la ventana: —
+            </p>
+
+        </section>
+
+        <!-- INTEGRADOR 3 -->
+
+        <section id="promocion" class="panel" hidden>
+
+            <h2>3. La promoción del mejor dúo</h2>
+
+            <p>
+                Encuentra las dos películas disponibles con
+                mayor valoración conjunta por un máximo de 6 €.
+            </p>
+
+            <button class="btn" type="button">
+                Calcular promoción
+            </button>
+
+            <div id="resultadoPromocion" class="notice">
+                Pulsa el botón para calcular la promoción.
+            </div>
+
+            <p id="anchoVentanaPromocion" class="notice">
+                Ancho de la ventana: —
+            </p>
+
+        </section>
+
+    </div>
+
+    <!-- ESTADO -->
+
+    <p id="estado"></p>
+
+    <footer>
+        DWEC - 2DAW | Ejercicios de JavaScript
+    </footer>
 
     <script>
-        // Cargo solamente el ejercicio elegido para que no se mezclen las variables.
-        let ejercicio = new URLSearchParams(window.location.search).get("ejercicio");
-        let lista = ["2_1", "2_2", "2_3", "2_4", "4_1", "4_2", "4_3", "4_4", "4_5", "4_6"];
-        if (lista.includes(ejercicio)) {
-            let archivo = document.createElement("script");
-            archivo.src = "./DWEC_nico_ejercicios/ejercicio_" + ejercicio + ".js";
+
+        // Catalogo del enunciado de los integradores
+        const peliculasIntegradoras = [
+            {
+                titulo: "Interstellar",
+                genero: "Ciencia ficción",
+                precio: 3.99,
+                disponible: true,
+                valoracion: 4.8
+            },
+            {
+                titulo: "Arrival",
+                genero: "Ciencia ficción",
+                precio: 2.99,
+                disponible: true,
+                valoracion: 4.6
+            },
+            {
+                titulo: "The Matrix",
+                genero: "Ciencia ficción",
+                precio: 2.99,
+                disponible: true,
+                valoracion: 4.7
+            },
+            {
+                titulo: "Spirited Away",
+                genero: "Animación",
+                precio: 2.49,
+                disponible: true,
+                valoracion: 4.9
+            },
+            {
+                titulo: "Whiplash",
+                genero: "Drama",
+                precio: 2.99,
+                disponible: true,
+                valoracion: 4.8
+            },
+            {
+                titulo: "Mad Max: Fury Road",
+                genero: "Acción",
+                precio: 3.49,
+                disponible: false,
+                valoracion: 4.7
+            }
+        ];
+
+        // Obtenemos el ejercicio seleccionado
+        const ejercicio = new URLSearchParams(
+            window.location.search
+        ).get("ejercicio");
+
+        // Archivos que tenemos en DWEC_nico_ejercicios
+        const archivos = {
+
+            // Unidad 2
+            "2_1": "ejercicio_2_1.js",
+            "2_2": "ejercicio_2_2.js",
+            "2_3": "ejercicio_2_3.js",
+            "2_4": "ejercicio_2_4.js",
+
+            // Unidad 4
+            "4_1": "ejercicio_4_1.js",
+            "4_2": "ejercicio_4_2.js",
+            "4_3": "ejercicio_4_3.js",
+            "4_4": "ejercicio_4_4.js",
+            "4_5": "ejercicio_4_5.js",
+            "4_6": "ejercicio_4_6.js",
+
+            // Midudev
+            "reto_06": "reto_06_archivos_comprometidos.js",
+            "reto_07": "reto_07_conflictos_edicion.js",
+            "reto_08": "reto_08_codice_arkanus.js",
+            "reto_09": "reto_09_contrasenas_segmentadas.js",
+            "reto_10": "reto_10_pajaros_cantores.js",
+
+            // Integradores
+            "integrador_1": "integrador_1_buscador.js",
+            "integrador_2": "integrador_2_alquiler.js",
+            "integrador_3": "integrador_3_promocion.js"
+        };
+
+        // Relacionamos cada integrador con su seccion HTML
+        const secciones = {
+            "integrador_1": "buscador",
+            "integrador_2": "alquiler",
+            "integrador_3": "promocion"
+        };
+
+        // Si elegimos un integrador, mostramos su seccion
+        if (secciones[ejercicio]) {
+
+            document.getElementById("zonaIntegradores").hidden = false;
+
+            document.getElementById(
+                secciones[ejercicio]
+            ).hidden = false;
+        }
+
+        // Cargamos solo el JS del ejercicio elegido
+        if (ejercicio && archivos[ejercicio]) {
+
+            const archivo = document.createElement("script");
+
+            archivo.src = "./DWEC_nico_ejercicios/" +
+                          archivos[ejercicio];
+
+            archivo.onload = function () {
+                document.getElementById("estado").textContent =
+                    "Archivo cargado: " + archivos[ejercicio];
+            };
+
+            archivo.onerror = function () {
+                document.getElementById("estado").textContent =
+                    "Error: no se ha encontrado " +
+                    archivos[ejercicio];
+            };
+
             document.body.appendChild(archivo);
         }
+
     </script>
+
 </body>
 </html>
+
