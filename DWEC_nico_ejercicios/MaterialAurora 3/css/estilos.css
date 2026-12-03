@@ -1,17 +1,29 @@
-/* Estilos extra de los ejercicios de la unidad 5 */
+/* ESTILOS EXTRA - VIDECLUB AURORA - UNIDADES 5 Y 6 */
+/* Este archivo complementa a aurora.css del profesor. */
+
+/* UNIDAD 5 - MENSAJE DEL CATALOGO */
 .mensaje-catalogo {
     display: inline-block;
     margin-top: 16px !important;
     padding: 7px 12px;
-    border: 1px solid rgba(36,200,165,.25);
+    border: 1px solid rgba(36, 200, 165, 0.25);
     border-radius: 999px;
-    background: rgba(36,200,165,.12);
+    background: rgba(36, 200, 165, 0.12);
     color: #d5d820 !important;
     font-weight: 700;
-    font-size: .88rem;
+    font-size: 0.88rem;
 }
-#estadoResultados { margin-top: 12px; }
-.filters .generos-multiples, .filters .acciones-busqueda { grid-column: 1 / -1; }
+
+#estadoResultados {
+    margin-top: 12px;
+}
+
+/* EJERCICIO 5.7 - FILTROS Y BOTONES */
+.filters .generos-multiples,
+.filters .acciones-busqueda {
+    grid-column: 1 / -1;
+}
+
 .generos-multiples {
     display: flex;
     flex-wrap: wrap;
@@ -22,25 +34,91 @@
     border-radius: 10px;
     min-width: 0;
 }
-.generos-multiples legend { color: var(--muted); font-size: .87rem; padding: 0 6px; }
-.generos-multiples label { display: inline-flex; gap: 6px; align-items: center; padding: 0; cursor: pointer; }
-.generos-multiples input { width: auto; margin: 0; }
-.acciones-busqueda { display: flex; flex-wrap: wrap; gap: 12px; }
-.catalog .agotada .card__poster { filter: grayscale(.28); }
-.catalog .agotada { border-color: rgba(255,107,122,.35); }
-.catalog .disponible { border-color: rgba(20, 10, 217, 0.18); }
-/* En el 5.8 primero se ve la imagen, luego se puede abrir la capa. */
+
+.generos-multiples legend {
+    color: var(--muted);
+    font-size: 0.87rem;
+    padding: 0 6px;
+}
+
+.generos-multiples label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 0;
+    cursor: pointer;
+}
+
+.generos-multiples input {
+    width: auto;
+    margin: 0;
+}
+
+.acciones-busqueda {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* EJERCICIOS 5.4 Y 5.5 - DISPONIBILIDAD */
+.catalog .agotada {
+    border-color: rgba(255, 107, 122, 0.35);
+}
+
+.catalog .agotada .card__poster {
+    filter: grayscale(0.28);
+}
+
+.catalog .disponible {
+    border-color: rgba(20, 10, 217, 0.18);
+}
+
+/* EJERCICIO 5.8 - TARJETAS CON IMAGEN Y CAPA DE DATOS */
 .catalog .tarjeta-interactiva {
     position: relative;
     aspect-ratio: 2 / 3;
     overflow: hidden;
     cursor: pointer;
     outline-offset: 4px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
-.catalog .tarjeta-interactiva:focus-visible { outline: 3px solid var(--accent-2); }
+
+.catalog .tarjeta-interactiva:focus-visible {
+    outline: 3px solid var(--accent-2);
+}
+
+/* El cartel comienza ligeramente desenfocado. */
 .catalog .tarjeta-interactiva .card__poster {
-    width: 100%; height: 100%; object-fit: cover; aspect-ratio: 2 / 3;
+    display: block;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+    filter: blur(3px);
+    transform: scale(1.05);
+    transition: filter 0.3s ease, transform 0.3s ease;
 }
+
+/* Al pasar el raton, enfocar o abrir, el cartel se ve nitido. */
+.catalog .tarjeta-interactiva:hover .card__poster,
+.catalog .tarjeta-interactiva:focus .card__poster,
+.catalog .tarjeta-interactiva.mostrar-datos .card__poster {
+    filter: blur(0);
+    transform: scale(1);
+}
+
+/* Mantenemos un poco de gris para las peliculas agotadas. */
+.catalog .tarjeta-interactiva.agotada .card__poster {
+    filter: blur(3px) grayscale(0.28);
+}
+
+.catalog .tarjeta-interactiva.agotada:hover .card__poster,
+.catalog .tarjeta-interactiva.agotada:focus .card__poster,
+.catalog .tarjeta-interactiva.agotada.mostrar-datos .card__poster {
+    filter: blur(0) grayscale(0.28);
+}
+
+/* Los datos permanecen ocultos hasta que se pulsa la tarjeta. */
 .catalog .tarjeta-interactiva .card__body {
     position: absolute;
     inset: 0;
@@ -48,110 +126,70 @@
     flex-direction: column;
     justify-content: center;
     overflow-y: auto;
-    padding: 12px 13px;
-    background: rgba(5, 9, 23, 0.8);
+    padding: 16px;
+    background: rgba(10, 16, 32, 0.88);
+    color: #fff;
     opacity: 0;
     visibility: hidden;
     transform: translateY(10px);
-    transition: opacity .2s ease, transform .2s ease, visibility .2s;
+    transition: opacity 0.3s ease, transform 0.3s ease, visibility 0.3s ease;
 }
+
 .catalog .tarjeta-interactiva.mostrar-datos .card__body {
     opacity: 1;
     visibility: visible;
     transform: translateY(0);
 }
-.catalog .tarjeta-interactiva .card__body h3 { margin-bottom: 8px; font-size: .98rem; }
-.catalog .tarjeta-interactiva .card__body p { margin: 3px 0; font-size: .77rem; line-height: 1.35; }
-.catalog .tarjeta-interactiva .card__body p.badge { margin-top: 9px; }
-.catalog .tarjeta-interactiva .card__body .sinopsis { margin-top: 10px; color: var(--muted); }
-@media (prefers-reduced-motion: reduce) {
-    .catalog .tarjeta-interactiva .card__body { transition: none; }
-}
 
-/* EJERCICIO 5.8 - EFECTO BLUR */
-
-/* Estilo de las tarjetas */
-#catalogo .tarjeta-interactiva {
-    position: relative;
-    overflow: hidden;
-    cursor: pointer;
-    aspect-ratio: 2 / 3;
-    transition: transform 0.3s ease;
-}
-
-/* Imagen desenfocada por defecto */
-#catalogo .tarjeta-interactiva .card__poster {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-
-    filter: blur(3px);
-    transform: scale(1.05);
-
-    transition: filter 0.3s ease, transform 0.3s ease;
-}
-
-/* La imagen se enfoca al pasar el ratón,
-   al seleccionar con teclado o al abrir los datos */
-#catalogo .tarjeta-interactiva:hover .card__poster,
-#catalogo .tarjeta-interactiva:focus .card__poster,
-#catalogo .tarjeta-interactiva.mostrar-datos .card__poster {
-    filter: blur(0);
-    transform: scale(1);
-}
-
-/* Resaltamos la tarjeta seleccionada */
-#catalogo .tarjeta-interactiva:hover,
-#catalogo .tarjeta-interactiva:focus,
-#catalogo .tarjeta-interactiva.mostrar-datos {
-    transform: translateY(-4px);
-    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-}
-
-/* Capa que contiene los datos de la película */
-#catalogo .tarjeta-interactiva .card__body {
-    position: absolute;
-    top: 0;
-    left: 0;
-
-    width: 100%;
-    height: 100%;
-
-    padding: 16px;
-    background: rgba(10, 16, 32, 0.88);
-    color: white;
-
-    opacity: 0;
-    visibility: hidden;
-
-    overflow-y: auto;
-
-    transition: opacity 0.3s ease,
-                visibility 0.3s ease;
-}
-
-/* Mostramos los datos al hacer clic */
-#catalogo .tarjeta-interactiva.mostrar-datos .card__body {
-    opacity: 1;
-    visibility: visible;
-}
-
-/* Título de la película */
-#catalogo .tarjeta-interactiva .card__body h3 {
-    color: white;
+.catalog .tarjeta-interactiva .card__body h3 {
     margin-bottom: 12px;
+    color: #fff;
+    font-size: 0.98rem;
 }
 
-/* Párrafos de información */
-#catalogo .tarjeta-interactiva .card__body p {
-    margin-bottom: 8px;
-    font-size: 13px;
-    line-height: 1.5;
+.catalog .tarjeta-interactiva .card__body p {
+    margin: 3px 0 8px;
+    font-size: 0.82rem;
+    line-height: 1.45;
 }
 
-/* Sinopsis */
-#catalogo .tarjeta-interactiva .sinopsis {
-    margin-top: 15px;
+.catalog .tarjeta-interactiva .card__body p.badge {
+    margin-top: 9px;
+}
+
+.catalog .tarjeta-interactiva .sinopsis {
+    margin-top: 12px;
     padding-top: 10px;
     border-top: 1px solid rgba(255, 255, 255, 0.3);
+    color: var(--muted);
+}
+
+/* EJERCICIO 6.1 - EVENTOS DEL RATON */
+/* El borde es mucho mas visible que el de las tarjetas normales. */
+#catalogo .card {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+}
+
+/* Hover como apoyo visual; el JavaScript sigue usando mouseenter/mouseleave. */
+#catalogo .card:hover,
+#catalogo .card:focus-visible,
+#catalogo .card.resaltada {
+    position: relative;
+    z-index: 2;
+    border: 3px solid #b79aff !important;
+    outline: 3px solid #e1d7ff;
+    outline-offset: -7px;
+    box-shadow: 0 0 0 4px rgba(124, 92, 255, 0.9),
+                0 0 28px rgba(124, 92, 255, 0.55) !important;
+    transform: translateY(-4px);
+}
+
+/* Accesibilidad: reducir animaciones si el usuario lo prefiere. */
+@media (prefers-reduced-motion: reduce) {
+    #catalogo .card,
+    .catalog .tarjeta-interactiva,
+    .catalog .tarjeta-interactiva .card__poster,
+    .catalog .tarjeta-interactiva .card__body {
+        transition: none;
+    }
 }
