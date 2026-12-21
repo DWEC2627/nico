@@ -28,6 +28,8 @@
 
                 <a class="btn btn--secondary" href="?ejercicio=7.3" data-js="ejercicio_7_3.js">7.3 · Promise.all</a>
 
+                <a class="btn btn--secondary" href="?ejercicio=7.4" data-js="ejercicio_7_4.js">7.4 · Cancelación</a>
+
             </nav>
         </div>
     </header>
@@ -42,6 +44,12 @@
         </section>
 
         <section class="section" aria-label="Películas">
+            <div id="controles74" hidden>
+                <div class="actions">
+                    <button id="btnCargar" class="btn" type="button">Cargar catálogo</button>
+                    <button id="btnCancelar" class="btn btn--secondary" type="button" disabled>Cancelar carga</button>
+                </div>
+            </div>
             <p id="estado" class="status" role="status"></p>
             <div id="catalogo" class="catalog"></div>
         </section>
