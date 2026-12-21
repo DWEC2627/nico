@@ -193,3 +193,55 @@
         transition: none;
     }
 }
+
+/* EJERCICIO 6.2 - ALQUILER DE PELICULAS */
+
+/* Contenedor de la tarjeta y el boton */
+.ficha-alquiler {
+    position: relative;
+    min-width: 0;
+}
+
+/* Colocamos el boton en la parte inferior */
+.ficha-alquiler > .btn {
+    position: absolute;
+    bottom: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 3;
+}
+
+/* Dejamos espacio para el boton de alquilar */
+#catalogo .ficha-alquiler .card__body {
+    padding-bottom: 65px;
+    justify-content: safe center;
+}
+
+/* Mantenemos el cartel enfocado */
+#catalogo .ficha-alquiler:hover .card__poster,
+#catalogo .ficha-alquiler:focus-within .card__poster {
+    filter: none;
+    transform: scale(1);
+}
+
+/* Mostramos el boton al pasar el raton */
+@media (hover: hover) {
+
+    #catalogo .ficha-alquiler:not(:hover):not(:focus-within) > .btn {
+        opacity: 0;
+        pointer-events: none;
+    }
+
+}
+
+/* Colocamos las peliculas alquiladas en fila */
+#listaAlquiler {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+/* Tamaño de las miniaturas */
+#listaAlquiler .ficha-alquiler {
+    width: 120px;
+}
