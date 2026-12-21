@@ -1,5 +1,6 @@
 <!doctype html>
 <html lang="es">
+
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -8,44 +9,50 @@
     <script src="catalogo.js" defer></script>
     <script src="inicio.js" defer></script>
 </head>
+
 <body>
 
-<header class="header">
-    <div class="header__inner">
-        <a class="brand" href="#inicio">
-            <span class="brand__mark">A</span>
-            <span class="brand__title">VIDEOCLUB AURORA</span>
-        </a>
+    <header class="header">
+        <div class="header__inner">
+            <a class="brand" href="#inicio">
+                <span class="brand__mark">A</span>
+                <span class="brand__title">VIDEOCLUB AURORA</span>
+            </a>
 
-        <nav class="nav actions" aria-label="Ejercicios de la unidad 7">
-            <a class="btn btn--secondary" href="?ejercicio=7.1"
-               data-js="ejercicio_7_1.js">7.1 · Promesas</a>
-            <a class="btn btn--secondary" href="?ejercicio=7.2"
-               data-js="ejercicio_7_2.js" id="enlace72">7.2 · Async/await</a>
-        </nav>
-    </div>
-</header>
+            <nav class="nav actions" aria-label="Ejercicios de la unidad 7">
 
-<main class="main" id="inicio">
-    <section class="hero">
-        <div class="hero__content">
-            <span id="ejercicioActual" class="kicker">Unidad 7</span>
-            <h1>Catálogo vacío</h1>
-            <p id="aviso" role="status"></p>
+                <a class="btn btn--secondary" href="?ejercicio=7.1" data-js="ejercicio_7_1.js">7.1 · Promesas</a>
+
+                <a class="btn btn--secondary" href="?ejercicio=7.2" data-js="ejercicio_7_2.js" id="enlace72">7.2 ·
+                    Async/await</a>
+
+                <a class="btn btn--secondary" href="?ejercicio=7.3" data-js="ejercicio_7_3.js">7.3 · Promise.all</a>
+
+            </nav>
         </div>
-    </section>
+    </header>
 
-    <section class="section" aria-label="Películas">
-        <p id="estado" class="status" role="status"></p>
-        <div id="catalogo" class="catalog"></div>
-    </section>
-</main>
+    <main class="main" id="inicio">
+        <section class="hero">
+            <div class="hero__content">
+                <span id="ejercicioActual" class="kicker">Unidad 7</span>
+                <h1>Catálogo vacío</h1>
+                <p id="aviso" role="status"></p>
+            </div>
+        </section>
 
-<footer class="footer">
-    <div class="footer__inner">
-        <small>Videoclub Aurora · Material de prácticas de JavaScript</small>
-    </div>
-</footer>
+        <section class="section" aria-label="Películas">
+            <p id="estado" class="status" role="status"></p>
+            <div id="catalogo" class="catalog"></div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__inner">
+            <small>Videoclub Aurora · Material de prácticas de JavaScript</small>
+        </div>
+    </footer>
 
 </body>
+
 </html>
