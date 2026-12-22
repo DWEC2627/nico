@@ -1,68 +1,173 @@
+//refix
 "use strict";
 
-// Ejercicio 5.8 - Catálogo con capas y efecto blur
+function prepararCapas58() {
 
-// Recorremos las tarjetas creadas en los ejercicios anteriores
-for (let i = 0; i < tarjetas57.length; i++) {
+    // Seleccionamos las tarjetas actuales del catálogo
+    const tarjetas = catalogo57.querySelectorAll(".card");
 
-    const tarjeta = tarjetas57[i];
-    const pelicula = peliculasAurora[i];
+    // Recorremos las tarjetas
+    for (const tarjeta of tarjetas) {
 
-    // Añadimos la clase para aplicar los estilos CSS
-    tarjeta.classList.add("tarjeta-interactiva");
+        // Evitamos repetir eventos al aplicar filtros
+        if (tarjeta.classList.contains("tarjeta-interactiva")) {
 
-    // Permitimos seleccionar la tarjeta con el teclado
-    tarjeta.tabIndex = 0;
+            continue;
 
-    // Indicamos que la tarjeta funciona como un botón
-    tarjeta.setAttribute("role", "button");
-    tarjeta.setAttribute("aria-expanded", "false");
-    tarjeta.setAttribute(
-        "aria-label",
-        "Mostrar datos de " + pelicula.titulo
-    );
+        }
 
-    // Añadimos la sinopsis de cada película
-    const sinopsis = document.createElement("p");
+        // Obtenemos el título y el cuerpo de la tarjeta
+        const titulo = tarjeta.querySelector("h3");
+        const cuerpo = tarjeta.querySelector(".card__body");
 
-    sinopsis.className = "sinopsis";
-    sinopsis.textContent = pelicula.sinopsis;
 
-    // Añadimos la sinopsis dentro de la tarjeta
-    tarjeta.lastElementChild.appendChild(sinopsis);
+        // Comprobamos que existan los elementos
+        if (!titulo || !cuerpo) {
 
-    // Al hacer clic mostramos u ocultamos los datos
-    tarjeta.onclick = function () {
+            continue;
 
-        const visible = tarjeta.classList.toggle("mostrar-datos");
+        }
 
+        // Buscamos la película correspondiente en el array
+        // El orden puede cambiar al aplicar filtros
+
+        const indice = peliculasAurora.findIndex(function (pelicula) {
+
+            return pelicula.titulo === titulo.textContent.trim();
+
+        });
+
+
+        // Si no encontramos la película continuamos
+        if (indice === -1) {
+
+            continue;
+
+        }
+
+
+        // Obtenemos los datos de la película
+        const pelicula = peliculasAurora[indice];
+
+
+        // Comprobamos si la tarjeta ya tiene sinopsis
+        let sinopsis = cuerpo.querySelector(".sinopsis");
+
+
+        // Creamos la sinopsis si todavía no existe
+        if (!sinopsis) {
+
+            sinopsis = document.createElement("p");
+
+            sinopsis.className = "sinopsis";
+
+            cuerpo.appendChild(sinopsis);
+
+        }
+
+
+        // Añadimos el texto de la sinopsis
+        sinopsis.textContent = pelicula.sinopsis;
+
+        // Aplicamos los estilos CSS de la tarjeta
+        tarjeta.classList.add("tarjeta-interactiva");
+
+        // Permitimos seleccionar la tarjeta con el teclado
+        tarjeta.tabIndex = 0;
+
+        // Asignamos un identificador al contenido
+        cuerpo.id = "datos58-" + indice;
+
+
+        // Indicamos que la tarjeta funciona como un botón
+        tarjeta.setAttribute("role", "button");
+        tarjeta.setAttribute("aria-controls", cuerpo.id);
+        tarjeta.setAttribute("aria-expanded", "false");
         tarjeta.setAttribute(
-            "aria-expanded",
-            String(visible)
+            "aria-label",
+            "Mostrar datos de " + pelicula.titulo
         );
 
-        if (visible) {
+
+        // Función para mostrar u ocultar los datos
+        function alternarDatos() {
+
+            // Añadimos o eliminamos la clase mostrar-datos
+            const visible = tarjeta.classList.toggle("mostrar-datos");
+
+
+            // Actualizamos el estado de la tarjeta
             tarjeta.setAttribute(
-                "aria-label",
-                "Ocultar datos de " + pelicula.titulo
+                "aria-expanded",
+                String(visible)
             );
-        } else {
-            tarjeta.setAttribute(
-                "aria-label",
-                "Mostrar datos de " + pelicula.titulo
-            );
+
+
+            if (visible) {
+
+                tarjeta.setAttribute(
+                    "aria-label",
+                    "Ocultar datos de " + pelicula.titulo
+                );
+
+                tarjeta.setAttribute(
+                    "aria-describedby",
+                    cuerpo.id
+                );
+
+            } else {
+
+                tarjeta.setAttribute(
+                    "aria-label",
+                    "Mostrar datos de " + pelicula.titulo
+                );
+
+                tarjeta.removeAttribute("aria-describedby");
+
+            }
+
         }
-    };
 
-    // También funciona al pulsar Intro
-    tarjeta.onkeydown = function (evento) {
 
-        if (evento.key === "Enter") {
+        // Mostramos u ocultamos los datos al hacer clic
+        tarjeta.onclick = alternarDatos;
 
-            evento.preventDefault();
+        // Permitimos utilizar Intro y la barra espaciadora
+        tarjeta.onkeydown = function (evento) {
 
-            tarjeta.onclick();
-        }
-    };
+            if (evento.key === "Enter" || evento.key === " ") {
+
+                // Evitamos el desplazamiento de la página
+                evento.preventDefault();
+
+
+                // Evitamos repetir la acción al mantener pulsada la tecla
+                if (!evento.repeat) {
+
+                    alternarDatos();
+
+                }
+
+            }
+
+        };
+
+    }
+
 }
 
+
+// Preparamos las tarjetas iniciales
+prepararCapas58();
+
+// Observamos los cambios del catálogo
+const observador58 = new MutationObserver(prepararCapas58);
+
+// Volvemos a preparar las tarjetas cuando se carga el .json
+// o cuando cambian los filtros
+
+observador58.observe(catalogo57, {
+
+    childList: true
+
+});
