@@ -1,46 +1,108 @@
+//refix
 "use strict";
 
-// Ejercicio 6.1 - Eventos del ratón
+// Seleccionamos el catalogo
+const catalogo61 = document.getElementById("catalogo");
 
-// Seleccionamos el catálogo y el mensaje de estado
-const catalogo = document.getElementById("catalogo");
-const estado = document.getElementById("estado");
+// Seleccionamos el mensaje de las tarjetas
+// Mantenemos la compatibilidad con el HTML anterior de RA6
+const estado61 = document.getElementById("estadoTarjeta") ||
+    document.getElementById("estado");
 
-// Mensaje inicial
-estado.textContent = "Pasa el ratón por una película";
+// Guardamos el mensaje inicial
+const mensaje61 = "Pasa el ratón por una película";
 
-// Obtenemos todas las tarjetas del catálogo
-const tarjetas = catalogo.children;
 
-// Recorremos las tarjetas
-for (let i = 0; i < tarjetas.length; i++) {
+// Funcion para resaltar la tarjeta
+function resaltar61(evento) {
 
-    const tarjeta = tarjetas[i];
+    // Obtenemos la tarjeta que ha generado el evento
+    const tarjeta = evento.currentTarget;
 
-    // Obtenemos el título de la película
-    const titulo = tarjeta.querySelector("h3").textContent;
+    // Buscamos el titulo de la pelicula
+    const titulo = tarjeta.querySelector("h3");
 
-    // Cuando el ratón entra en la tarjeta
-    tarjeta.addEventListener("mouseenter", function () {
+    // Comprobamos que exista el titulo
+    if (titulo) {
 
-        // Mostramos el título
-        estado.textContent = titulo;
+        // Mostramos el nombre de la pelicula
+        estado61.textContent = titulo.textContent;
 
-        // Resaltamos el borde
-        tarjeta.style.borderColor = "rgba(124, 92, 255, 0.8)";
-        tarjeta.style.borderWidth = "3px";
-        tarjeta.style.boxShadow = "0 0 0 3px rgba(124, 92, 255, 0.15)";
-    });
+        // Añadimos la clase para resaltar la tarjeta
+        tarjeta.classList.add("resaltada");
 
-    // Cuando el ratón sale de la tarjeta
-    tarjeta.addEventListener("mouseleave", function () {
+    }
 
-        // Restauramos el mensaje
-        estado.textContent = "Pasa el ratón por una película";
-
-        // Quitamos los estilos añadidos
-        tarjeta.style.borderColor = "";
-        tarjeta.style.borderWidth = "";
-        tarjeta.style.boxShadow = "";
-    });
 }
+
+
+// Funcion para restaurar la tarjeta
+function restaurar61(evento) {
+
+    // Obtenemos la tarjeta seleccionada
+    const tarjeta = evento.currentTarget;
+
+    // Eliminamos la clase que resalta la tarjeta
+    tarjeta.classList.remove("resaltada");
+
+    // Recuperamos el mensaje inicial
+    estado61.textContent = mensaje61;
+
+}
+
+
+// Funcion para activar los eventos de las tarjetas
+function activarRaton61() {
+
+    // Seleccionamos todas las tarjetas del catalogo
+    const tarjetas = catalogo61.querySelectorAll(".card");
+
+    // Mostramos el mensaje inicial
+    estado61.textContent = mensaje61;
+
+
+    // Recorremos las tarjetas
+    for (const tarjeta of tarjetas) {
+
+        // Eliminamos el resaltado anterior
+        tarjeta.classList.remove("resaltada");
+
+        // Permitimos seleccionar la tarjeta con el teclado
+        tarjeta.tabIndex = 0;
+
+
+        // Cuando el raton entra en la tarjeta
+        tarjeta.addEventListener("mouseenter", resaltar61);
+
+
+        // Cuando el raton sale de la tarjeta
+        tarjeta.addEventListener("mouseleave", restaurar61);
+
+
+        // Cuando seleccionamos la tarjeta con el teclado
+        tarjeta.addEventListener("focus", resaltar61);
+
+
+        // Cuando dejamos de seleccionar la tarjeta
+        tarjeta.addEventListener("blur", restaurar61);
+
+    }
+
+}
+
+
+// Activamos los eventos de las tarjetas iniciales
+activarRaton61();
+
+
+// Observamos los cambios que se producen en el catalogo
+const observador61 = new MutationObserver(activarRaton61);
+
+
+// Cuando se añaden o eliminan tarjetas
+// volvemos a preparar los eventos
+observador61.observe(catalogo61, {
+
+    childList: true
+
+});
