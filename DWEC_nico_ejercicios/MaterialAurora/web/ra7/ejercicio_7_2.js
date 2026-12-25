@@ -1,45 +1,117 @@
+//refix
 "use strict";
 
-const aviso72 = document.querySelector(".hero__content p");
-const titulo72 = document.querySelector(".hero h1");
-const estado72 = document.getElementById("estado");
+// Comprobamos si el catalogo se ha cargado anteriormente
+let cargado72 = false;
 
-async function cargarCatalogo() {
-    titulo72.textContent = "Catálogo de películas";
-    aviso72.textContent = "Cargando catálogo...";
-    estado72.textContent = "";
 
-    try {
-        // Esperamos la respuesta del servidor.
-        const respuesta = await fetch("../../data/peliculas.json");
+// Funcion para actualizar los mensajes de estado
+function mostrarEstado72(mensaje) {
 
-        if (!respuesta.ok) {
-            throw new Error("Error HTTP " + respuesta.status);
-        }
+    document.getElementById("estado").textContent =
+        mensaje;
 
-        // Convertimos el JSON y reutilizamos las tarjetas del 7.1.
-        const peliculas = await respuesta.json();
+    document.getElementById("estadoCarga").textContent =
+        mensaje;
 
-        if (!Array.isArray(peliculas)) {
-            throw new Error("Se esperaba una lista de películas.");
-        }
-
-        mostrarPeliculas(peliculas);
-
-        if (peliculas.length === 0) {
-            titulo72.textContent = "Catálogo vacío";
-        }
-
-        estado72.textContent = peliculas.length === 1
-            ? "1 película cargada."
-            : peliculas.length + " películas cargadas.";
-
-        aviso72.textContent = "Catálogo cargado";
-
-    } catch (error) {
-        aviso72.textContent = "No se pudo cargar el catálogo.";
-        console.error(error);
-    }
 }
 
-cargarCatalogo();
+
+// Funcion asincrona para cargar el catalogo
+async function cargarCatalogo72(controlador, modo) {
+
+    // Obtenemos la señal del controlador
+    const signal = controlador.signal;
+
+
+    // Mostramos el mensaje inicial
+    mostrarEstado72("Cargando catálogo...");
+
+
+    // Indicamos que estamos cargando el contenido
+    zonaCatalogo.setAttribute("aria-busy", "true");
+
+
+    try {
+
+        // Esperamos los datos del ejercicio 7.3
+        const [peliculas, configuracion] =
+            await cargarDatos73(signal);
+
+
+        // Comprobamos el modo de carga del ejercicio 7.4
+        await probarCarga74(signal, modo);
+
+
+        // Mostramos las peliculas
+        pintarCatalogo71(peliculas);
+
+
+        // Mostramos la configuracion
+        mostrarConfiguracion73(configuracion);
+
+
+        // Guardamos que la carga se ha realizado correctamente
+        cargado72 = true;
+
+
+        // Actualizamos el titulo principal
+        document.getElementById("tituloInicio").textContent =
+            peliculas.length
+                ? "Catálogo de películas"
+                : "Catálogo vacío";
+
+
+        // Actualizamos el mensaje de estado
+        mostrarEstado72(
+            peliculas.length
+                ? "Catálogo cargado"
+                : "Catálogo vacío"
+        );
+
+    } catch (error) {
+
+        // Comprobamos si hemos cancelado la peticion
+        if (signal.aborted) {
+
+            mostrarEstado72("Carga cancelada.");
+
+        } else {
+
+            // Cancelamos la otra peticion si sigue pendiente
+            controlador.abort();
+
+
+            // Comprobamos si se ha abierto el HTML directamente
+            mostrarEstado72(
+                location.protocol === "file:"
+                    ? "Abre la página con Live Server para cargar los JSON."
+                    : "No se pudo cargar el catálogo."
+            );
+
+
+            // Mostramos el error por consola
+            console.error(error);
+
+        }
+
+
+        // Conservamos los datos anteriores si ya estaban cargados
+        if (!cargado72) {
+
+            document.getElementById("totalCargadas").textContent =
+                "Sin datos";
+
+            document.getElementById("resultadoConfiguracion").textContent =
+                "Sin datos";
+
+        }
+
+    } finally {
+
+        // Finalizamos el estado de carga
+        zonaCatalogo.setAttribute("aria-busy", "false");
+
+    }
+
+}
