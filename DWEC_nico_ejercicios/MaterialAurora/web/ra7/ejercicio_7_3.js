@@ -1,58 +1,73 @@
+//refix
 "use strict";
 
-const aviso73 = document.getElementById("aviso");
-const estado73 = document.getElementById("estado");
-const titulo73 = document.querySelector(".hero h1");
+// Funcion para cargar los dos archivos JSON
+async function cargarDatos73(signal) {
 
-// Usamos la misma función para leer los dos archivos.
-async function leerJSON(ruta) {
-    const respuesta = await fetch(ruta);
+    // Realizamos las dos peticiones al mismo tiempo
+    const [peliculas, configuracion] = await Promise.all([
 
-    if (!respuesta.ok) {
-        throw new Error("Error HTTP " + respuesta.status + " en " + ruta);
+        pedirPeliculas71(signal),
+
+        leerJSON71("../../data/configuracion.json", signal)
+
+    ]);
+
+
+    // Comprobamos que exista el nombre del videoclub
+    if (
+        typeof configuracion?.nombre !== "string" ||
+        !configuracion.nombre.trim()
+    ) {
+
+        throw new Error(
+            "Falta el nombre del videoclub."
+        );
+
     }
 
-    return respuesta.json();
-}
 
-async function cargarDatos() {
-    titulo73.textContent = "Catálogo de películas";
-    aviso73.textContent = "Cargando películas y configuración...";
-    estado73.textContent = "";
+    // Comprobamos el formato de la moneda
+    if (
+        configuracion.moneda != null &&
+        typeof configuracion.moneda !== "string"
+    ) {
 
-    try {
-        // Lanzamos las dos peticiones y esperamos a que terminen ambas.
-        const [peliculas, configuracion] = await Promise.all([
-            leerJSON("../../data/peliculas.json"),
-            leerJSON("../../data/configuracion.json")
-        ]);
+        throw new Error(
+            "La moneda no es válida."
+        );
 
-        if (!Array.isArray(peliculas) || typeof configuracion?.nombre !== "string" ||
-            configuracion.nombre.trim() === "") {
-            throw new Error("Los datos recibidos no son válidos.");
-        }
-
-        mostrarPeliculas(peliculas);
-
-        if (peliculas.length === 0) {
-            titulo73.textContent = "Catálogo vacío";
-        }
-
-        const mensaje = peliculas.length === 1
-            ? "1 película cargada"
-            : peliculas.length + " películas cargadas";
-
-        console.log(mensaje);
-        console.log(configuracion.nombre);
-
-        aviso73.textContent = mensaje;
-        estado73.textContent = configuracion.nombre;
-
-    } catch (error) {
-        aviso73.textContent = "";
-        estado73.textContent = "No se pudieron cargar los datos.";
-        console.error(error);
     }
+
+
+    // Devolvemos los datos obtenidos
+    return [peliculas, configuracion];
+
 }
 
-cargarDatos();
+
+// Funcion para mostrar la configuracion del videoclub
+function mostrarConfiguracion73(configuracion) {
+
+    // Obtenemos el nombre del videoclub
+    const nombre = configuracion.nombre.trim();
+
+
+    // Utilizamos euros si no se ha indicado otra moneda
+    const moneda = configuracion.moneda?.trim() || "EUR";
+
+
+    // Actualizamos el nombre de la cabecera
+    document.getElementById("marca").textContent =
+        nombre;
+
+
+    // Mostramos el nombre y la moneda
+    document.getElementById("resultadoConfiguracion").textContent =
+        nombre + " · " + moneda;
+
+
+    // Mostramos el nombre por consola
+    console.log(nombre);
+
+}
