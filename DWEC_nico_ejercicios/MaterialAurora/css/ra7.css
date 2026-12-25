@@ -1,0 +1,426 @@
+/* refix | Complemento de aurora.css y estilos.css */
+
+:root {
+    color-scheme: dark;
+}
+
+html {
+    scroll-padding-top: 90px;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+button:disabled {
+    opacity: .55;
+    cursor: default;
+}
+
+:focus-visible {
+    outline: 3px solid #c9bcff;
+    outline-offset: 3px;
+}
+
+.btn:not(.btn--secondary) {
+    background: #6841df;
+}
+
+.brand__tagline {
+    display: block;
+}
+
+
+/* Cabecera y navegación */
+
+.nav,
+.section__head,
+.footer__inner {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.footer__inner {
+    justify-content: space-between;
+    gap: 12px;
+}
+
+#contadorAlquiler {
+    background: #493696;
+    color: white;
+    padding: 2px 8px;
+    border-radius: 12px;
+}
+
+.section__head small,
+.datos-carga strong,
+#form legend {
+    color: #c9c0ff;
+    font-size: .88rem;
+}
+
+
+/* Portada y película destacada */
+
+.hero {
+    padding: 0;
+    grid-template-columns: 1fr 1fr;
+    align-items: stretch;
+    background: linear-gradient(110deg, #211941, #10152d 50%);
+}
+
+.hero__content {
+    padding: clamp(24px, 4vw, 46px);
+    align-self: center;
+}
+
+.hero p {
+    color: #deddee;
+}
+
+#estado {
+    color: #96f4d9 !important;
+}
+
+.portada {
+    position: relative;
+    display: grid;
+    align-items: end;
+    justify-items: end;
+    min-height: 270px;
+    padding: 24px;
+}
+
+#cartelDestacada,
+.portada::after {
+    position: absolute;
+    inset: 0;
+    height: 100%;
+}
+
+#cartelDestacada {
+    object-fit: cover;
+    object-position: 50% 56%;
+}
+
+.portada::after {
+    content: "";
+    background:
+        linear-gradient(90deg, #10152d, transparent 40%),
+        linear-gradient(145deg, transparent 12%, #070a19eb 85%);
+}
+
+.destacada__texto {
+    z-index: 1;
+    text-align: right;
+    text-shadow: 0 1px 5px #050818;
+}
+
+.destacada__texto .card__body {
+    padding: 0;
+}
+
+.destacada__texto h3 {
+    margin: 4px 0;
+    font-size: 1.4rem;
+}
+
+.destacada__texto p {
+    font-size: .87rem;
+}
+
+#verDestacada,
+.ver-ficha {
+    padding: 0;
+    background: none;
+    color: inherit;
+    text-align: left;
+    font-weight: 700;
+    overflow-wrap: anywhere;
+}
+
+#verDestacada {
+    margin-top: 8px;
+    color: #96f4d9;
+}
+
+#verDestacada:hover,
+.ver-ficha:hover {
+    text-decoration: underline;
+}
+
+
+/* Resumen de los JSON y botones de carga */
+
+.datos-carga {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+}
+
+.datos-carga div {
+    display: grid;
+    border-left: 3px solid var(--accent);
+    padding-left: 12px;
+}
+
+.controles-carga,
+.prueba-carga {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.controles-carga {
+    justify-content: space-between;
+    margin-top: 18px;
+}
+
+.prueba-carga select {
+    width: auto;
+}
+
+#ayudaCarga {
+    margin-bottom: 0;
+}
+
+.cabecera-catalogo .status {
+    margin: 4px 0;
+}
+
+
+/* Tarjetas del catálogo */
+
+#catalogo .ficha-alquiler {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 10px;
+}
+
+#catalogo .card {
+    grid-column: 1 / -1;
+    width: 100%;
+}
+
+#catalogo .ficha-alquiler .card__body {
+    padding-bottom: 16px;
+}
+
+
+/* Mantenemos visible el botón Alquilar */
+
+#catalogo .ficha-alquiler > .btn {
+    position: static;
+    transform: none;
+    background: #6841df;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+}
+
+
+/* Películas agotadas */
+
+#agotadas button {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+    color: #ffbcc6;
+}
+
+#agotadas img {
+    width: 44px;
+    border-radius: 6px;
+}
+
+
+/* Diálogo de información de la película */
+
+#detallePelicula {
+    display: grid;
+    grid-template-columns: 32% 1fr;
+    gap: 18px;
+}
+
+#cartelDetalle {
+    border-radius: 12px;
+}
+
+#tituloDetalle {
+    margin-top: 0;
+}
+
+dialog .actions {
+    justify-content: flex-end;
+    margin-top: 18px;
+}
+
+
+/* Apartado de alquiler */
+
+.rental {
+    margin-top: 16px;
+    grid-template-columns: 1fr auto;
+}
+
+
+/* Formularios de registro */
+
+.field,
+.field input,
+.field select,
+#form fieldset {
+    min-width: 0;
+}
+
+.field {
+    align-content: start;
+}
+
+input[type="checkbox"] {
+    accent-color: var(--accent);
+}
+
+#formRegistro {
+    grid-template-columns: 1fr 1.2fr .55fr auto;
+    align-items: end;
+}
+
+#form fieldset {
+    border: 0;
+    padding: 0;
+    margin: 20px 0;
+}
+
+#form legend {
+    font-weight: bold;
+    margin-bottom: 12px;
+}
+
+.clave {
+    display: flex;
+    gap: 8px;
+}
+
+#form small {
+    color: var(--muted);
+}
+
+[aria-invalid="true"] {
+    border-color: var(--danger);
+}
+
+#mensajeRegistro {
+    color: #96f4d9;
+}
+
+#formRegistro:has([aria-invalid="true"]) + #mensajeRegistro,
+.error,
+#summary {
+    color: #ffacb7;
+}
+
+.error {
+    margin: 0;
+    font-size: .9rem;
+}
+
+.error:empty,
+#mensajeRegistro:empty {
+    display: none;
+}
+
+#summary {
+    background: #311a2c;
+    padding: 16px;
+    border-radius: 12px;
+}
+
+
+/* Adaptación a tabletas */
+
+@media (max-width: 980px) {
+
+    #formRegistro {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    #catalogo .ficha-alquiler {
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr auto;
+    }
+
+}
+
+
+/* Adaptación a móviles */
+
+@media (max-width: 760px) {
+
+    html {
+        scroll-padding-top: 12px;
+    }
+
+    .header {
+        position: static;
+    }
+
+    .header__inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 14px 0;
+    }
+
+    .nav {
+        width: 100%;
+        justify-content: space-between;
+        gap: 8px;
+        font-size: .85rem;
+    }
+
+    .hero,
+    .datos-carga,
+    .rental,
+    #detallePelicula,
+    #formRegistro {
+        grid-template-columns: 1fr;
+    }
+
+    .portada::after {
+        background: linear-gradient(transparent, #070a19 91%);
+    }
+
+    #cartelDetalle {
+        max-width: 140px;
+    }
+
+    .controles-carga .actions,
+    .prueba-carga {
+        width: 100%;
+    }
+
+    .controles-carga button,
+    .prueba-carga select {
+        flex: 1;
+    }
+
+}
+
+
+/* Reducimos las animaciones cuando se solicita */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    #catalogo .card:is(:hover, :focus-visible, .resaltada) {
+        transform: none;
+    }
+
+}
